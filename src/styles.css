@@ -128,7 +128,55 @@ body {
 .nav-item.activo { background: var(--acento); color: #1a1f35; font-weight: 700; border-color: var(--acento); }
 
 /* ---------- Contenido ---------- */
-.contenido { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px; flex: 1; }
+.contenido { max-width: 1140px; width: 100%; margin: 0 auto; padding: 20px 18px; flex: 1; }
+
+/* Tablero de la página principal: resultados + resumen lateral */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.dashboard .panel { margin-bottom: 0; }
+
+.panel-mini {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.panel-mini:last-child { margin-bottom: 0; }
+.titulo-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--texto);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 0 0 10px;
+  cursor: pointer;
+}
+.titulo-mini:hover .flecha { color: var(--acento); transform: translateX(2px); }
+.flecha { transition: all 0.15s; color: var(--texto-suave); }
+.lista-mini { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lista-mini li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--panel-2);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.lista-mini .valor { font-size: 1rem; letter-spacing: 1px; }
+.mini-fecha { font-size: 0.75rem; color: var(--texto-suave); }
+.mini-turno { font-size: 0.8rem; color: var(--texto); }
+.mini-detalle { font-size: 0.75rem; color: var(--texto-suave); }
 
 .panel {
   background: var(--panel);
@@ -479,6 +527,10 @@ body {
 .footer p { max-width: 760px; margin: 6px auto; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 840px) {
+  .dashboard { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 720px) {
   .menu-boton { display: block; }
   .nav { display: none; width: 100%; flex-direction: column; }

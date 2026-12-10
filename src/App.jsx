@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import Header from './components/Header.jsx'
+import MiniResumen from './components/MiniResumen.jsx'
 import ResultadosHoy from './components/ResultadosHoy.jsx'
 import Historico from './components/Historico.jsx'
 import Recomendados from './components/Recomendados.jsx'
@@ -60,7 +61,12 @@ export default function App() {
       </div>
 
       <main className="contenido">
-        {seccion === 'hoy' && <ResultadosHoy registros={registros} />}
+        {seccion === 'hoy' && (
+          <div className="dashboard">
+            <ResultadosHoy registros={registros} />
+            <MiniResumen registros={registros} setSeccion={setSeccion} />
+          </div>
+        )}
         {seccion === 'historico' && <Historico registros={registros} />}
         {seccion === 'recomendados' && <Recomendados registros={registros} />}
         {seccion === 'palpitos' && <Palpitos />}
