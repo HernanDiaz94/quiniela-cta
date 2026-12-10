@@ -88,18 +88,24 @@ además acumula el historial (la fuente solo publica el día actual).
 
 ### Vercel
 
-El frontend se despliega sin cambios (build `vite build`). Para los **datos reales** hay que
-adaptar el scraper al modelo serverless, porque `server/index.mjs` es un proceso de larga
-duración y Vercel ejecuta funciones efímeras:
+Listo para desplegar con datos reales. La arquitectura serverless:
 
-1. **Función serverless** que consulte la fuente y devuelva los extractos a pedido
-   (reemplaza a `GET /api/resultados`).
-2. **Persistencia** para el historial: Vercel no guarda estado entre invocaciones, así que
-   el `data/resultados-real.json` hay que moverlo a Vercel Blob, KV o una base de datos.
-3. **Vercel Cron** para sumar cada extracto del día automáticamente (ej: cada 15 minutos).
+1. **`api/resultados.js`** — función serverless que reemplaza al proceso persistente:
+   lee el historial commiteado en `data/resultados-real.json` (incluido en el bundle vía
+   `includeFiles` en `vercel.json`) y suma en vivo los extractos del día consultando la
+   fuente en cada request.
+2. **`.github/workflows/actualizar-historial.yml`** — GitHub Action que corre el backfill
+   3 veces al día (12:30, 18:30 y 00:30 UTC, cubriendo los 5 turnos) y commitea el JSON
+   actualizado. Ese commit dispara el redeploy automático de Vercel, así el historial
+   crece solo.
 
-Mientras esa adaptación no exista, el sitio desplegado en Vercel funcionará con los
-**datos de ejemplo** integrados (el propio sitio lo indica en el banner).
+**Para desplegar:**
+
+1. Entrá a [vercel.com/new](https://vercel.com/new) e importá el repositorio
+   `HernanDiaz94/quiniela-cta` (conectando tu cuenta de GitHub).
+2. Vercel detecta Vite solo: build `npm run build`, salida `dist`. No hace falta
+   configurar nada más — `vercel.json` ya incluye el histórico en la función.
+3. Aceptá y listo: cada push y cada ejecución del Action publican la versión actualizada.
 
 ### Alternativas sin cambios
 

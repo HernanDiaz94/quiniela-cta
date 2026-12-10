@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/resultados.js": {
+      "includeFiles": "data/**",
+      "maxDuration": 60
+    }
+  }
+}
