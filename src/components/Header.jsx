@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function Header({ seccion, setSeccion }) {
+export default function Header({ seccion, setSeccion, tema, cambiarTema }) {
   const [menuAbierto, setMenuAbierto] = useState(false)
 
   const secciones = [
@@ -27,9 +27,19 @@ export default function Header({ seccion, setSeccion }) {
           </div>
         </div>
 
-        <button className="menu-boton" onClick={() => setMenuAbierto(!menuAbierto)} aria-label="Menú">
-          ☰
-        </button>
+        <div className="header-derecha">
+          <button
+            className="btn-tema"
+            onClick={cambiarTema}
+            title={tema === 'oscuro' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+            aria-label="Cambiar tema"
+          >
+            {tema === 'oscuro' ? '☀️' : '🌙'}
+          </button>
+          <button className="menu-boton" onClick={() => setMenuAbierto(!menuAbierto)} aria-label="Menú">
+            ☰
+          </button>
+        </div>
 
         <nav className={`nav ${menuAbierto ? 'abierta' : ''}`}>
           {secciones.map((s) => (

@@ -12,6 +12,14 @@ export default function App() {
   const [seccion, setSeccion] = useState('hoy')
   const [reales, setReales] = useState(null)
 
+  // Tema claro/oscuro con preferencia guardada en el navegador (por defecto: oscuro).
+  const [tema, setTema] = useState(() => localStorage.getItem('tema') || 'oscuro')
+  useEffect(() => {
+    document.documentElement.dataset.tema = tema
+    localStorage.setItem('tema', tema)
+  }, [tema])
+  const cambiarTema = () => setTema(tema === 'oscuro' ? 'claro' : 'oscuro')
+
   // Registros de ejemplo (respaldo si no hay servidor de datos).
   const ejemplo = useMemo(() => generarRegistros(365), [])
 
@@ -32,7 +40,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header seccion={seccion} setSeccion={setSeccion} />
+      <Header seccion={seccion} setSeccion={setSeccion} tema={tema} cambiarTema={cambiarTema} />
 
       <div className={`banner-fuente ${fuenteReal ? 'real' : 'ejemplo'}`}>
         {fuenteReal ? (

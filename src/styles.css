@@ -10,6 +10,23 @@
   --verde: #2f9e6e;
   --rojo: #d64560;
   --radio: 14px;
+  --header-1: #1a1f35;
+  --header-2: #2a1f4d;
+  --sombra: rgba(0, 0, 0, 0.3);
+}
+
+/* Tema claro: mismo layout, paleta invertida */
+html[data-tema="claro"] {
+  --fondo: #f2f3f8;
+  --panel: #ffffff;
+  --panel-2: #e9ebf3;
+  --borde: #d7dbea;
+  --texto: #1e2130;
+  --texto-suave: #5f6584;
+  --acento: #c9860a;
+  --header-1: #ffffff;
+  --header-2: #eceef8;
+  --sombra: rgba(30, 33, 48, 0.08);
 }
 
 * { box-sizing: border-box; }
@@ -25,11 +42,12 @@ body {
 
 /* ---------- Header ---------- */
 .header {
-  background: linear-gradient(135deg, #1a1f35 0%, #2a1f4d 100%);
+  background: linear-gradient(135deg, var(--header-1) 0%, var(--header-2) 100%);
   border-bottom: 3px solid var(--acento);
   position: sticky;
   top: 0;
   z-index: 10;
+  box-shadow: 0 2px 8px var(--sombra);
 }
 .header-inner {
   max-width: 1000px;
@@ -45,6 +63,23 @@ body {
 .logo-icono { font-size: 2rem; }
 .logo h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.5px; }
 .subtitulo { margin: 0; font-size: 0.8rem; color: var(--acento); }
+
+.btn-tema {
+  background: var(--panel-2);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-tema:hover { border-color: var(--acento); }
+
+.header-derecha { display: flex; align-items: center; gap: 10px; }
 
 .menu-boton {
   display: none;
