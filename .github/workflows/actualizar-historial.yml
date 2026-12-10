@@ -2,9 +2,11 @@ name: Actualizar historial de la quiniela
 
 on:
   schedule:
-    # Cada 6 horas (después de los 5 turnos: 12:30, 18:30 y 00:30 UTC aprox.
-    # cubren Tarde 19:00 y Nocturna 21:00 de Argentina, UTC-3)
-    - cron: '30 12,18,0 * * *'
+    # Turnos de Argentina (UTC-3): Primera 09:30, Matutina 11:30, Vespertina
+    # 13:30, de la Tarde 19:00 y Nocturna 21:00. Ca.Pre.S.Ca publica los
+    # extractos de la tarde/noche con demora, por eso se agregan pasadas
+    # a las 21:30 y 22:30 de Argentina (00:30 y 01:30 UTC).
+    - cron: '30 12,18,0,1 * * *'
   workflow_dispatch: {}   # permite correrlo a mano desde GitHub
 
 permissions:
