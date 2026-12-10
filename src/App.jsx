@@ -21,6 +21,18 @@ export default function App() {
   }, [tema])
   const cambiarTema = () => setTema(tema === 'oscuro' ? 'claro' : 'oscuro')
 
+  // Título dinámico por sección (SEO y pestaña del navegador).
+  useEffect(() => {
+    const titulos = {
+      hoy: 'Resultados de hoy — Quiniela Catamarca (San Fernando del Valle)',
+      historico: 'Histórico del último año — Quiniela Catamarca',
+      recomendados: 'Números atrasados y frecuentes — Quiniela Catamarca',
+      palpitos: 'Mis palpitós — Quiniela Catamarca',
+      suenos: 'Significado de los sueños y números de clubes — Quiniela Catamarca',
+    }
+    document.title = titulos[seccion] || 'Quiniela Catamarca'
+  }, [seccion])
+
   // Registros de ejemplo (respaldo si no hay servidor de datos).
   const ejemplo = useMemo(() => generarRegistros(365), [])
 

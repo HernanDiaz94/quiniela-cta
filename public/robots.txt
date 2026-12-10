@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quiniela-cta.vercel.app/sitemap.xml
