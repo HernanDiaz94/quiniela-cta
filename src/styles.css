@@ -138,6 +138,43 @@ body {
   align-items: start;
 }
 .dashboard .panel { margin-bottom: 0; }
+.columna-lateral { display: flex; flex-direction: column; gap: 14px; }
+
+/* Mini anuncios */
+.mini-anuncio {
+  background: var(--panel);
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mini-anuncio.compacto { flex-direction: row; align-items: center; gap: 14px; padding: 10px 16px; }
+.mini-anuncio.compacto .anuncio-texto { display: none; }
+.mini-anuncio.compacto .anuncio-enlace { margin-left: auto; }
+.anuncio-etiqueta {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--texto-suave);
+}
+.anuncio-titulo { font-weight: 700; font-size: 0.95rem; margin: 0; }
+.anuncio-texto { font-size: 0.82rem; color: var(--texto-suave); margin: 0; line-height: 1.4; }
+.anuncio-enlace {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--acento);
+  text-decoration: none;
+}
+.anuncio-enlace:hover { text-decoration: underline; }
+.franja-anuncio {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto 14px;
+  padding: 0 18px;
+}
+.franja-anuncio .mini-anuncio { margin-bottom: 0; }
 
 .panel-mini {
   background: var(--panel);

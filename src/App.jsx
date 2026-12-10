@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Header from './components/Header.jsx'
 import MiniResumen from './components/MiniResumen.jsx'
+import MiniAnuncio from './components/MiniAnuncio.jsx'
 import ResultadosHoy from './components/ResultadosHoy.jsx'
 import Historico from './components/Historico.jsx'
 import Recomendados from './components/Recomendados.jsx'
@@ -76,7 +77,10 @@ export default function App() {
         {seccion === 'hoy' && (
           <div className="dashboard">
             <ResultadosHoy registros={registros} />
-            <MiniResumen registros={registros} setSeccion={setSeccion} />
+            <div className="columna-lateral">
+              <MiniResumen registros={registros} setSeccion={setSeccion} />
+              <MiniAnuncio posicion={0} />
+            </div>
           </div>
         )}
         {seccion === 'historico' && <Historico registros={registros} />}
@@ -86,6 +90,10 @@ export default function App() {
       </main>
 
       <div className="guarda" aria-hidden="true" />
+
+      <div className="franja-anuncio">
+        <MiniAnuncio posicion={1} compacto />
+      </div>
 
       <footer className="footer">
         <p>
