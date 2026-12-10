@@ -1,32 +1,37 @@
 :root {
-  --fondo: #0f1220;
-  --panel: #1a1f35;
-  --panel-2: #222841;
-  --borde: #2e3554;
-  --texto: #eef0ff;
-  --texto-suave: #9aa1c0;
-  --acento: #f7b731;
-  --acento-2: #e8590c;
-  --verde: #2f9e6e;
+  /* Tema oscuro: "noche de telar" — marrones profundos del nogal y dorado del sol */
+  --fondo: #171310;
+  --panel: #211c16;
+  --panel-2: #2c251c;
+  --borde: #42382a;
+  --texto: #f3ede2;
+  --texto-suave: #b3a68e;
+  --acento: #f2c14e;
+  --acento-2: #d9482b;
+  --celeste: #7fb2f0;
+  --verde: #6aa87b;
   --rojo: #d64560;
   --radio: 14px;
-  --header-1: #1a1f35;
-  --header-2: #2a1f4d;
-  --sombra: rgba(0, 0, 0, 0.3);
+  --header-1: #1c1712;
+  --header-2: #332413;
+  --sombra: rgba(0, 0, 0, 0.4);
 }
 
-/* Tema claro: mismo layout, paleta invertida */
+/* Tema claro: "bandera al sol" — crudo del telar, celeste y dorado de la bandera */
 html[data-tema="claro"] {
-  --fondo: #f2f3f8;
+  --fondo: #faf6ee;
   --panel: #ffffff;
-  --panel-2: #e9ebf3;
-  --borde: #d7dbea;
-  --texto: #1e2130;
-  --texto-suave: #5f6584;
-  --acento: #c9860a;
-  --header-1: #ffffff;
-  --header-2: #eceef8;
-  --sombra: rgba(30, 33, 48, 0.08);
+  --panel-2: #f4ecdc;
+  --borde: #e2d7bf;
+  --texto: #2c241a;
+  --texto-suave: #7a6f5a;
+  --acento: #c99013;
+  --acento-2: #c23a20;
+  --celeste: #3f7fd4;
+  --verde: #4a7d59;
+  --header-1: #e8f1fd;
+  --header-2: #fdf9f0;
+  --sombra: rgba(60, 45, 20, 0.1);
 }
 
 * { box-sizing: border-box; }
@@ -36,6 +41,22 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background: var(--fondo);
   color: var(--texto);
+}
+
+/* Guarda de telar: franja decorativa inspirada en las guardas peinecillo
+   de los ponchos de Belén, con los colores de la bandera provincial. */
+.guarda {
+  height: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--acento-2) 0 14px,
+    var(--fondo) 14px 20px,
+    var(--celeste) 20px 34px,
+    var(--fondo) 34px 40px,
+    var(--acento) 40px 54px,
+    var(--fondo) 54px 60px
+  );
+  opacity: 0.85;
 }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
@@ -62,7 +83,7 @@ body {
 .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .logo-icono { font-size: 2rem; }
 .logo h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.5px; }
-.subtitulo { margin: 0; font-size: 0.8rem; color: var(--acento); }
+.subtitulo { margin: 0; font-size: 0.8rem; color: var(--celeste); font-weight: 600; }
 
 .btn-tema {
   background: var(--panel-2);

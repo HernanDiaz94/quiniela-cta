@@ -20,7 +20,7 @@ export default function Header({ seccion, setSeccion, tema, cambiarTema }) {
     <header className="header">
       <div className="header-inner">
         <div className="logo" onClick={() => irA('hoy')}>
-          <span className="logo-icono">🎲</span>
+          <span className="logo-icono">☀️</span>
           <div>
             <h1>Quiniela Catamarca</h1>
             <p className="subtitulo">San Fernando del Valle</p>

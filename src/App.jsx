@@ -42,6 +42,8 @@ export default function App() {
     <div className="app">
       <Header seccion={seccion} setSeccion={setSeccion} tema={tema} cambiarTema={cambiarTema} />
 
+      <div className="guarda" aria-hidden="true" />
+
       <div className={`banner-fuente ${fuenteReal ? 'real' : 'ejemplo'}`}>
         {fuenteReal ? (
           <>
@@ -64,6 +66,8 @@ export default function App() {
         {seccion === 'palpitos' && <Palpitos />}
         {seccion === 'suenos' && <Suenos />}
       </main>
+
+      <div className="guarda" aria-hidden="true" />
 
       <footer className="footer">
         <p>
