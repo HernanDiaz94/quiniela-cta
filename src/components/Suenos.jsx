@@ -22,8 +22,8 @@ export default function Suenos() {
     <section className="panel">
       <h2>🌙 Significado de los sueños</h2>
       <p className="nota">
-        Escribí una palabra ("agua", "dinero", "boda") o el nombre de un club de fútbol ("boca", "river",
-        "racing") y te mostramos el número tradicional de la quiniela asociado, en 2, 3 o 4 cifras.
+        Escribí una palabra ("agua", "dinero", "la cabeza") o el nombre de un club de fútbol ("boca",
+        "river", "racing") y te mostramos el número tradicional de la quiniela asociado, en 2, 3 o 4 cifras.
       </p>
 
       <div className="form-suenos">
@@ -47,10 +47,10 @@ export default function Suenos() {
         <p className="sugerencias">
           Probá con: <button onClick={() => setConsulta('agua')}>agua</button>
           <button onClick={() => setConsulta('dinero')}>dinero</button>
-          <button onClick={() => setConsulta('gato')}>gato</button>
+          <button onClick={() => setConsulta('la cabeza')}>🧠 la cabeza</button>
+          <button onClick={() => setConsulta('piernas')}>🦵 piernas</button>
           <button onClick={() => setConsulta('boca')}>⚽ boca</button>
           <button onClick={() => setConsulta('river')}>⚽ river</button>
-          <button onClick={() => setConsulta('racing')}>⚽ racing</button>
         </p>
       ) : (
         <>
@@ -101,8 +101,9 @@ export default function Suenos() {
                         : exacta.numero.padStart(4, '0')}
                   </span>
                   <p className="nota">
-                    Número tradicional asociado al sueño "{exacta.palabra}". El diccionario de sueños es una
-                    tradición popular: no hay ninguna relación real entre un sueño y el resultado del sorteo.
+                    Número tradicional de la tabla clásica de la quiniela asociado al sueño
+                    "{exacta.palabra}". El diccionario de sueños es una tradición popular: no hay ninguna
+                    relación real entre un sueño y el resultado del sorteo.
                   </p>
                 </div>
               )}
@@ -110,7 +111,10 @@ export default function Suenos() {
                 .filter((r) => r !== exacta)
                 .map((r) => (
                   <div className="item-sueno" key={r.palabra}>
-                    <span className="palabra">{r.palabra}</span>
+                    <span className="palabra">
+                      {r.palabra}
+                      {r.fuente === 'popular' && <em className="badge-popular">variante popular</em>}
+                    </span>
                     <span className="valor">
                       {cifras === 2
                         ? r.numero.padStart(2, '0').slice(-2)

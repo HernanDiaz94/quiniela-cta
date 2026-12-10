@@ -476,6 +476,17 @@ body {
 .item-sueno .palabra { text-transform: capitalize; }
 .item-sueno.sugerido { border-style: dashed; }
 
+.badge-popular {
+  font-style: normal;
+  font-size: 0.65rem;
+  color: var(--texto-suave);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
 /* ---------- Clubes ---------- */
 .bloque-clubes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 .card-club {
