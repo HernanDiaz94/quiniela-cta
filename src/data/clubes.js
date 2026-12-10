@@ -75,12 +75,14 @@ export const CLUBES = [
 export function buscarClubes(consulta, limite = 6) {
   const q = consulta.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
   if (!q) return []
+  // Coincidencia por palabra completa: "diente" no debe matchear "independiente".
+  const patron = new RegExp(`\\b${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i')
   const resultado = []
   for (const club of CLUBES) {
     const nombre = club.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     const alias = club.alias.map((a) => a.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
     const exacto = nombre === q || alias.includes(q)
-    const contiene = nombre.includes(q) || alias.some((a) => a.includes(q))
+    const contiene = patron.test(nombre) || alias.some((a) => patron.test(a))
     if (exacto) resultado.unshift(club)
     else if (contiene) resultado.push(club)
     if (resultado.length >= limite + 3) break

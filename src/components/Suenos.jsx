@@ -101,9 +101,16 @@ export default function Suenos() {
                         : exacta.numero.padStart(4, '0')}
                   </span>
                   <p className="nota">
-                    Número tradicional de la tabla clásica de la quiniela asociado al sueño
-                    "{exacta.palabra}". El diccionario de sueños es una tradición popular: no hay ninguna
-                    relación real entre un sueño y el resultado del sorteo.
+                    {exacta.fuente === 'oficial' &&
+                      `Número tradicional de la tabla clásica de la quiniela asociado al sueño
+                      "${exacta.palabra}".`}
+                    {exacta.fuente === 'popular' &&
+                      `Número de una variante popular de tablas de sueños para "${exacta.palabra}".`}
+                    {exacta.fuente === 'sugerido' &&
+                      `Sugerencia determinista para "${exacta.palabra}": esta palabra no forma parte de
+                      la tabla tradicional de la quiniela.`}{' '}
+                    El diccionario de sueños es una tradición popular: no hay ninguna relación real
+                    entre un sueño y el resultado del sorteo.
                   </p>
                 </div>
               )}
@@ -114,6 +121,7 @@ export default function Suenos() {
                     <span className="palabra">
                       {r.palabra}
                       {r.fuente === 'popular' && <em className="badge-popular">variante popular</em>}
+                      {r.fuente === 'sugerido' && <em className="badge-popular">sugerido · no tradicional</em>}
                     </span>
                     <span className="valor">
                       {cifras === 2

@@ -171,6 +171,21 @@ const POPULAR = [
 
 export const SUENOS = [...OFICIAL, ...POPULAR]
 
+// Partes del cuerpo que NO figuran en la tabla tradicional (solo la cabeza 34,
+// las piernas 77 y la sangre 18). Se incluyen como sugerencias con número
+// determinista, y la interfaz las marca como "sugerido".
+const PARTES_DEL_CUERPO = [
+  'boca', 'diente', 'dientes', 'ojo', 'ojos', 'mano', 'manos', 'pie', 'pies',
+  'pelo', 'cabello', 'nariz', 'oreja', 'brazo', 'espalda', 'estómago',
+  'corazón', 'codo', 'rodilla', 'hombro', 'dedo', 'lengua', 'cuello', 'panza',
+].map((palabra) => ({
+  palabra,
+  numero: numeroDePalabra(palabra, 2),
+  fuente: 'sugerido',
+}))
+
+export const SUENOS_CON_CUERPO = [...SUENOS, ...PARTES_DEL_CUERPO]
+
 /**
  * Normaliza una palabra: minúsculas, sin acentos, sin espacios extra.
  */
@@ -189,14 +204,14 @@ export function normalizar(texto) {
 export function buscarSuenos(consulta, limite = 24) {
   const q = normalizar(consulta)
   if (!q) return []
-  const resultados = SUENOS.filter((s) => normalizar(s.palabra).includes(q))
-  // Prioriza coincidencias que empiezan con la consulta y las oficiales.
+  const resultados = SUENOS_CON_CUERPO.filter((s) => normalizar(s.palabra).includes(q))
+  // Prioriza coincidencias que empiezan con la consulta; luego oficiales,
+  // populares y sugeridas.
   resultados.sort((a, b) => {
     const aEmp = normalizar(a.palabra).startsWith(q) ? 0 : 1
     const bEmp = normalizar(b.palabra).startsWith(q) ? 0 : 1
-    const aOfi = a.fuente === 'oficial' ? 0 : 1
-    const bOfi = b.fuente === 'oficial' ? 0 : 1
-    return aEmp - bEmp || aOfi - bOfi || a.palabra.localeCompare(b.palabra)
+    const orden = { oficial: 0, popular: 1, sugerido: 2 }
+    return aEmp - bEmp || orden[a.fuente] - orden[b.fuente] || a.palabra.localeCompare(b.palabra)
   })
   return resultados.slice(0, limite)
 }
